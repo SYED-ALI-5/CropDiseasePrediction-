@@ -1,0 +1,85 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}CropSense | AI-Powered Crop Disease Detection{% endblock %}
+
+{% block content %}
+<!-- Jumbotron -->
+<div class="jumbotron jumbotron-fluid pt-5">
+  <div class="container">
+    <h1 class="display-4 mt-5">AI-Powered <span>Crop Disease</span> <br><span>Detection</span></h1>
+    <p class="lead text-white mt-3" style="font-size: 1.4rem; font-weight: 300;">Empowering farmers with early and accurate disease identification to protect yields and ensure food security.</p>
+    <a href="{{ url_for('prediction.predict') if current_user.is_authenticated else url_for('auth.login') }}" class="btn btn-primary btn-lg tombol mt-4 border-0">Start Predicting</a>
+  </div>
+</div>
+<!-- akhir Jumbotron -->
+
+<!-- container -->
+<div class="container pb-5">
+
+  <!-- info panel -->
+  <div class="row justify-content-center">
+    <div class="col-10 info-panel">
+      <div class="row">
+        <div class="col-sm">
+          <img src="{{ url_for('static', filename='uploads/detecting.png') }}" alt="Upload & Detect" class="img-fluid float-left">
+          <h4>Upload & Detect</h4>
+          <p>Easily upload leaf images to detect diseases instantly.</p>
+        </div>
+        <div class="col-lg">
+          <img src="{{ url_for('static', filename='uploads/multimodel.png') }}" alt="Multiple Models" class="img-fluid float-left">
+          <h4>Multiple Models</h4>
+          <p>Leverage state-of-the-art AI architectures for accuracy.</p>
+        </div>
+        <div class="col-lg">
+          <img src="{{ url_for('static', filename='uploads/time.png') }}" alt="Instant Results" class="img-fluid float-left">
+          <h4>Instant Results</h4>
+          <p>Get reliable predictions and confidence scores in seconds.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- akhir info panel -->
+
+  <!-- Workingspace -->
+  <div class="row workingspace">
+    <div class="col-lg-6">
+      <img src="{{ url_for('static', filename='uploads/workingspace.jpg') }}" alt="Working Space" class="img-fluid">
+    </div>
+    <div class="col-lg-5">
+      <h2>How <span>CropSense</span> <span>Works</span></h2>
+      <p class="mt-4">
+        <strong>1. Upload Image:</strong> Provide a clear photo of the affected crop leaf.<br><br>
+        <strong>2. Select Model:</strong> Choose from our optimized AI models.<br><br>
+        <strong>3. Get Prediction:</strong> Instantly receive the disease classification.
+      </p>
+      <a href="{{ url_for('prediction.predict') if current_user.is_authenticated else url_for('auth.login') }}" class="btn btn-primary tombol mt-3">Try It Now</a>
+    </div>
+  </div>
+  <!-- akhir Workingspace -->
+
+  <!-- Testimonial -->
+  <section class="testimonial">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <p>"CropSense transformed how we manage our fields. Early detection saved our entire tomato harvest this season!"</p>
+      </div>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-6 justify-content-center d-flex">
+        <img src="{{ url_for('static', filename='uploads/img1.png') }}" alt="Farmer 1">
+        <img src="{{ url_for('static', filename='uploads/img2.png') }}" alt="Farmer 2" class="img-main">
+        <img src="{{ url_for('static', filename='uploads/img3.png') }}" alt="Farmer 3">
+      </div>
+    </div>
+    <div class="row justify-content-center info-text">
+      <div class="col-lg text-center">
+        <h5>Syed Ahmad Ali</h5>
+        <p>Lead Agronomist</p>
+      </div>
+    </div>
+  </section>
+  <!-- akhir Testimonial -->
+
+</div>
+<!-- akhir container -->
+{% endblock %}

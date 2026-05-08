@@ -1,0 +1,17 @@
+{% extends "layouts/base.html" %}
+{% block title %}500 Internal Error | CropSense{% endblock %}
+
+{% block content %}
+<div class="container mt-5 pt-5 text-center">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h1 class="display-1 fw-bold text-warning" style="font-family: var(--font-family-primary);">500</h1>
+            <h2 class="mb-4">Something went wrong</h2>
+            <p class="text-muted mb-5">We are experiencing internal server difficulties. Please try again later.</p>
+            <a href="{{ url_for('main.index') }}" class="btn btn-primary btn-lg rounded-pill px-5 tombol shadow-sm">
+                <i class="fas fa-home me-2"></i> Go Home
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

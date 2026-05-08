@@ -1,0 +1,247 @@
+:root {
+    --primary-color: #0B63DC;
+    --secondary-color: #acacac;
+    --font-family-primary: 'Viga', sans-serif;
+    --bg-light: #f8f9fa;
+    --text-dark: #333;
+}
+
+body {
+    font-family: var(--font-family-primary);
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+.btn-primary {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+.btn-primary:hover {
+    background-color: #0950b3 !important;
+    border-color: #0950b3 !important;
+}
+
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.text-secondary {
+    color: var(--secondary-color) !important;
+}
+
+/* Base Navbar */
+.navbar-brand {
+    font: 32px var(--font-family-primary);
+    color: var(--primary-color) !important;
+}
+
+.navbar-nav .nav-link {
+    text-transform: uppercase;
+    margin-right: 20px;
+    font-weight: 500;
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
+    content: '';
+    display: block;
+    border-bottom: 3px solid var(--primary-color);
+    margin: auto;
+    margin-bottom: -8px;
+    width: 50%;
+    padding-top: 5px;
+}
+
+/* Admin Sidebar adjustments */
+.sidebar {
+    background-color: #fff;
+    border-right: 1px solid #ddd;
+}
+
+.sidebar .nav li.active a {
+    background-color: rgba(11, 99, 220, 0.1);
+    color: var(--primary-color);
+    border-left: 3px solid var(--primary-color);
+}
+
+/* ---------------------------------
+   LANDING PAGE STYLES
+--------------------------------- */
+
+/* Jumbotron */
+.jumbotron {
+    position: relative;
+    z-index: 1;
+    height: 640px;
+    margin-top: -90px;
+    overflow: hidden; /* important */
+}
+
+/* background layer */
+.jumbotron::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: url('../uploads/banner.jpg') no-repeat center center;
+    background-size: cover;
+
+    filter: blur(8px);
+    transform: scale(1.05); /* avoid white edges */
+
+    z-index: -1;
+}
+
+.jumbotron::after {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 50%;
+    background-image: linear-gradient(to top, rgba(0,0,0,1), rgba(0,0,0,0));
+    bottom: 0;
+    z-index: -1;
+}
+
+.jumbotron .container {
+    color: white;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.jumbotron .display-4 {
+    font-weight: 200;
+    font-size: 5em;
+    margin-top: 150px;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+    margin-bottom: 50px;
+    color: rgb(255, 255, 255);
+}
+
+.jumbotron .display-4 span {
+    font-weight: 500;
+}
+
+/* Info Panel */
+.info-panel {
+    background-color: white;
+    padding: 30px;
+    margin-top: -120px;
+    border-radius: 12px;
+    box-shadow: 0 3px 20px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 10;
+}
+
+.info-panel h4 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 20px;
+    text-transform: uppercase;
+}
+
+.info-panel p {
+    font-size: 14px;
+    font-weight: lighter;
+    color: var(--secondary-color);
+}
+
+.info-panel img {
+    width: 60px;
+    height: 60px;
+    margin-right: 15px;
+    margin-bottom: 10px;
+    object-fit: contain;
+}
+
+/* Workingspace */
+.workingspace {
+    margin-top: 120px;
+    text-align: left;
+}
+
+.workingspace img {
+    margin-bottom: 20px;
+}
+
+.workingspace h2 {
+    font-size: 52px;
+    text-transform: uppercase;
+    font-weight: 200;
+}
+
+.workingspace h2 span {
+    font-weight: 500;
+}
+
+.workingspace p {
+    font-size: 18px;
+    color: var(--secondary-color);
+    font-weight: 200;
+}
+
+/* Testimonial */
+.testimonial {
+    margin-top: 130px;
+}
+
+.testimonial p {
+    font-size: 2em;
+    text-align: center;
+    font-weight: 200;
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+.testimonial img {
+    width: 80px;
+    height: 80px;
+    margin: 10px;
+    border-radius: 50%;
+    filter: grayscale(1);
+}
+
+.testimonial .img-main {
+    width: 100px;
+    height: 100px;
+    margin-top: -5px;
+    filter: grayscale(0);
+}
+
+.testimonial .info-text h5 {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.testimonial .info-text p {
+    font-size: 12px;
+    margin-top: -5px;
+    color: var(--secondary-color);
+    font-style: normal;
+}
+
+/* Utility */
+.tombol {
+    border-radius: 40px;
+    text-transform: uppercase;
+}
+
+/* Responsive Overrides */
+@media (max-width: 991.98px) {
+    .jumbotron {
+        height: 540px;
+        margin-top: 0;
+    }
+    .jumbotron .display-4 {
+        font-size: 2.6em;
+        margin-top: 100px;
+    }
+    .workingspace {
+        text-align: center;
+    }
+    .testimonial p {
+        font-size: 1.4em;
+    }
+}

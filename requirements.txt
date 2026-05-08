@@ -1,0 +1,15 @@
+tensorflow>=2.0.0
+keras
+opencv-python
+matplotlib
+numpy
+scikit-learn
+pandas
+seaborn
+Flask
+Flask-SQLAlchemy
+Flask-Login
+Flask-WTF
+Pillow
+Werkzeug
+email-validator

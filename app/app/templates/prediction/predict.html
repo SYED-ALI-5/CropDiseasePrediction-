@@ -1,0 +1,107 @@
+{% extends "layouts/base.html" %}
+{% block title %}Predict Disease | CropSense{% endblock %}
+
+{% block content %}
+<div class="container mt-5 pt-3 mb-5">
+    <div class="row">
+        <!-- Form Section -->
+        <div class="col-md-{% if result %}6{% else %}8 mx-auto{% endif %}">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-header bg-white border-0 pt-4 pb-0">
+                    <h3 class="text-primary fw-bold" style="font-family: var(--font-family-primary);">Disease Prediction</h3>
+                    <p class="text-muted">Upload a clear photo of the crop leaf to diagnose the issue.</p>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" enctype="multipart/form-data" id="predictForm">
+                        {{ form.hidden_tag() }}
+                        <!-- Model Selection -->
+                        <div class="mb-4">
+                            <label for="model" class="form-label fw-bold text-muted">Select AI Model</label>
+                            {{ form.model(class="form-select form-select-lg rounded-pill px-4 shadow-sm border-light", required=True) }}
+                        </div>
+                        
+                        <!-- File Upload -->
+                        <div class="mb-4">
+                            <label for="image" class="form-label fw-bold text-muted">Upload Leaf Image</label>
+                            {{ form.image(class="form-control form-control-lg rounded-pill px-4 shadow-sm border-light", required=True, onchange="previewImage(this);") }}
+                            <div class="form-text ms-3 mt-2">Max file size: 16MB. Formats: JPG, PNG.</div>
+                        </div>
+                        
+                        <!-- Image Preview -->
+                        <div class="mb-4 text-center" id="imagePreviewContainer" style="display: none;">
+                            <img id="imagePreview" class="img-fluid rounded-3 shadow-sm border" style="max-height: 200px; object-fit: cover;">
+                        </div>
+                        
+                        <div class="d-grid mt-5" id="submitBtnContainer">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill py-2 text-uppercase fw-bold tombol shadow-sm" id="submitBtn">
+                                <i class="fas fa-microscope me-2"></i> Run Analysis
+                            </button>
+                        </div>
+                        
+                        <!-- Loading Overlay -->
+                        <div class="text-center mt-4" id="loadingContainer" style="display: none;">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-3 text-muted">Analyzing image... Please wait</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Result Section -->
+        {% if result %}
+        <div class="col-md-6 mt-4 mt-md-0">
+            <div class="card shadow border-0 rounded-4 h-100 overflow-hidden">
+                <div class="bg-light text-center py-4 border-bottom">
+                    <img src="{{ url_for('static', filename='uploads/' + result.image) }}" class="img-fluid rounded-3 shadow-sm border" style="max-height: 250px; object-fit: cover;" alt="Uploaded Leaf">
+                </div>
+                <div class="card-body p-4 text-center">
+                    <h5 class="text-muted mb-2 text-uppercase fw-bold" style="letter-spacing: 1px; font-size: 0.9rem;">Detection Result</h5>
+                    <h2 class="text-primary fw-bold mb-4" style="font-family: var(--font-family-primary);">{{ result.label }}</h2>
+                    
+                    <div class="mb-4 text-start bg-light p-3 rounded-4 shadow-sm">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted fw-bold">Confidence Score</span>
+                            <span class="fw-bold">{{ result.confidence }}%</span>
+                        </div>
+                        <div class="progress" style="height: 12px; border-radius: 10px;">
+                            <div class="progress-bar {% if result.confidence > 80 %}bg-success{% elif result.confidence > 50 %}bg-warning{% else %}bg-danger{% endif %}" role="progressbar" style="width: {{ result.confidence }}%;" aria-valuenow="{{ result.confidence }}" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert {% if result.label == 'Healthy' %}alert-success{% else %}alert-danger{% endif %} rounded-3 text-start mb-0 border-0 shadow-sm">
+                        <i class="fas {% if result.label == 'Healthy' %}fa-check-circle{% else %}fa-exclamation-triangle{% endif %} me-2"></i>
+                        {% if result.label == 'Healthy' %}
+                        Great news! Your crop appears to be in optimal health. Maintain current watering and nutrition schedules.
+                        {% else %}
+                        Disease detected. We recommend isolating the affected plant and consulting a local agricultural expert or applying appropriate targeted treatments immediately.
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+function previewImage(input) {
+    if (input.files && input.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('imagePreview').src = e.target.result;
+            document.getElementById('imagePreviewContainer').style.display = 'block';
+        }
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+document.getElementById('predictForm').addEventListener('submit', function(e) {
+    document.getElementById('loadingContainer').style.display = 'block';
+    document.getElementById('submitBtn').disabled = true;
+    document.getElementById('submitBtn').innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Analyzing...';
+});
+</script>
+{% endblock %}

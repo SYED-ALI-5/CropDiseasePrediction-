@@ -1,0 +1,51 @@
+{% extends "layouts/base.html" %}
+{% block title %}Login | CropSense{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-header bg-white text-center pt-5 pb-3 border-0">
+                    <h2 class="mb-0 text-primary fw-bold" style="font-family: var(--font-family-primary);">Login</h2>
+                </div>
+                <div class="card-body px-5 pb-5">
+                    <form method="POST" action="">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-4">
+                            {{ form.email.label(class="form-label text-muted fw-bold") }}
+                            {{ form.email(class="form-control form-control-lg rounded-pill px-4" + (" is-invalid" if form.email.errors else ""), placeholder="Enter your email") }}
+                            {% for error in form.email.errors %}
+                                <div class="invalid-feedback ps-3">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        
+                        <div class="mb-4">
+                            {{ form.password.label(class="form-label text-muted fw-bold") }}
+                            {{ form.password(class="form-control form-control-lg rounded-pill px-4" + (" is-invalid" if form.password.errors else ""), placeholder="Enter your password") }}
+                            {% for error in form.password.errors %}
+                                <div class="invalid-feedback ps-3">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        
+                        <div class="mb-4 form-check ps-4 ms-1">
+                            {{ form.remember_me(class="form-check-input") }}
+                            {{ form.remember_me.label(class="form-check-label text-muted") }}
+                        </div>
+                        
+                        <div class="d-grid gap-2 mt-4">
+                            {{ form.submit(class="btn btn-primary btn-lg rounded-pill py-2 text-uppercase fw-bold") }}
+                        </div>
+                    </form>
+                    
+                    <div class="text-center mt-5">
+                        <span class="text-muted">Don't have an account? </span>
+                        <a href="{{ url_for('auth.signup') }}" class="text-primary fw-bold text-decoration-none">Sign Up</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "layouts/admin_base.html" %}
+{% block page_title %}Models Configuration{% endblock %}
+
+{% block content %}
+<div class="alert alert-info rounded-3 border-0 shadow-sm mb-4">
+    <i class="fas fa-info-circle me-2"></i> Models placed in the project's root <strong>models/</strong> directory will automatically appear here.
+</div>
+
+<div class="card shadow-sm border-0 mb-4 rounded-4 overflow-hidden">
+    <div class="card-header bg-white border-0 py-4">
+        <h5 class="m-0 fw-bold text-primary">Available Models</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="bg-light text-muted">
+                <tr>
+                    <th class="ps-4 py-3 border-0">Filename</th>
+                    <th class="py-3 border-0">Display Name</th>
+                    <th class="py-3 border-0">Type</th>
+                    <th class="py-3 border-0">Size (MB)</th>
+                    <th class="py-3 border-0">Status</th>
+                    <th class="text-end pe-4 py-3 border-0">Toggle</th>
+                </tr>
+            </thead>
+            <tbody class="border-top-0">
+                {% for m in models %}
+                <tr>
+                    <td class="ps-4 fw-bold font-monospace text-primary"><i class="fas fa-file-code me-2 text-muted"></i>{{ m.config.model_filename }}</td>
+                    <td class="fw-bold">{{ m.config.display_name }}</td>
+                    <td><span class="badge bg-secondary rounded-pill">{{ m.ext }}</span></td>
+                    <td class="text-muted">
+                        {% if m.exists %}
+                            {{ "%.2f"|format(m.size / (1024 * 1024)) }} MB
+                        {% else %}
+                            <span class="text-danger"><i class="fas fa-exclamation-triangle"></i> Missing</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if m.config.is_enabled %}
+                        <span class="badge bg-success rounded-pill px-3 py-2 shadow-sm">Enabled</span>
+                        {% else %}
+                        <span class="badge bg-secondary rounded-pill px-3 py-2 shadow-sm">Disabled</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end pe-4">
+                        <form action="{{ url_for('admin.toggle_model', filename=m.config.model_filename) }}" method="POST" class="m-0">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn btn-sm {% if m.config.is_enabled %}btn-danger{% else %}btn-success{% endif %} rounded-pill px-4 shadow-sm">
+                                {% if m.config.is_enabled %}Disable{% else %}Enable{% endif %}
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-center py-5 text-muted">No models found in database.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

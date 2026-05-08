@@ -1,0 +1,63 @@
+{% extends "layouts/base.html" %}
+{% block title %}Sign Up | CropSense{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-header bg-white text-center pt-5 pb-3 border-0">
+                    <h2 class="mb-0 text-primary fw-bold" style="font-family: var(--font-family-primary);">Sign Up</h2>
+                </div>
+                <div class="card-body px-5 pb-5">
+                    <form method="POST" action="">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-4">
+                            {{ form.username.label(class="form-label text-muted fw-bold") }}
+                            {{ form.username(class="form-control form-control-lg rounded-pill px-4" + (" is-invalid" if form.username.errors else ""), placeholder="Choose a username") }}
+                            {% for error in form.username.errors %}
+                                <div class="invalid-feedback ps-3">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        
+                        <div class="mb-4">
+                            {{ form.email.label(class="form-label text-muted fw-bold") }}
+                            {{ form.email(class="form-control form-control-lg rounded-pill px-4" + (" is-invalid" if form.email.errors else ""), placeholder="Enter your email") }}
+                            {% for error in form.email.errors %}
+                                <div class="invalid-feedback ps-3">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                {{ form.password.label(class="form-label text-muted fw-bold") }}
+                                {{ form.password(class="form-control form-control-lg rounded-pill px-4" + (" is-invalid" if form.password.errors else ""), placeholder="Create password") }}
+                                {% for error in form.password.errors %}
+                                    <div class="invalid-feedback ps-3">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                {{ form.confirm_password.label(class="form-label text-muted fw-bold") }}
+                                {{ form.confirm_password(class="form-control form-control-lg rounded-pill px-4" + (" is-invalid" if form.confirm_password.errors else ""), placeholder="Confirm password") }}
+                                {% for error in form.confirm_password.errors %}
+                                    <div class="invalid-feedback ps-3">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 mt-4">
+                            {{ form.submit(class="btn btn-primary btn-lg rounded-pill py-2 text-uppercase fw-bold") }}
+                        </div>
+                    </form>
+                    
+                    <div class="text-center mt-5">
+                        <span class="text-muted">Already have an account? </span>
+                        <a href="{{ url_for('auth.login') }}" class="text-primary fw-bold text-decoration-none">Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

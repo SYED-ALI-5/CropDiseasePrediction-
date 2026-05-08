@@ -1,0 +1,63 @@
+{% extends "layouts/admin_base.html" %}
+{% block page_title %}Users Management{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 mb-4 rounded-4 overflow-hidden">
+    <div class="card-header bg-white border-0 py-4">
+        <h5 class="m-0 fw-bold text-primary">System Users</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="bg-light text-muted">
+                <tr>
+                    <th class="ps-4 py-3 border-0">Username</th>
+                    <th class="py-3 border-0">Email</th>
+                    <th class="py-3 border-0">Role</th>
+                    <th class="py-3 border-0">Status</th>
+                    <th class="py-3 border-0">Joined</th>
+                    <th class="text-end pe-4 py-3 border-0">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="border-top-0">
+                {% for u in users %}
+                <tr>
+                    <td class="ps-4 fw-bold">
+                        <i class="fas fa-user-circle me-2 text-muted"></i>{{ u.username }}
+                    </td>
+                    <td class="text-muted">{{ u.email }}</td>
+                    <td>
+                        <span class="badge {% if u.role == 'admin' %}bg-primary{% else %}bg-secondary{% endif %} rounded-pill shadow-sm px-3 py-2">
+                            {{ u.role|title }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if u.is_active_user %}
+                        <span class="badge bg-success rounded-pill px-3 py-2">Active</span>
+                        {% else %}
+                        <span class="badge bg-danger rounded-pill px-3 py-2">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-muted">{{ u.created_at.strftime('%Y-%m-%d') }}</td>
+                    <td class="text-end pe-4">
+                        <div class="d-flex justify-content-end gap-2">
+                            <form action="{{ url_for('admin.toggle_role', id=u.id) }}" method="POST" class="m-0">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="btn btn-sm btn-outline-info rounded-pill px-3" {% if u.id == current_user.id %}disabled{% endif %}>
+                                    {% if u.role == 'admin' %}Demote{% else %}Make Admin{% endif %}
+                                </button>
+                            </form>
+                            <form action="{{ url_for('admin.toggle_active', id=u.id) }}" method="POST" class="m-0">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="btn btn-sm {% if u.is_active_user %}btn-outline-danger{% else %}btn-outline-success{% endif %} rounded-pill px-3" {% if u.id == current_user.id %}disabled{% endif %}>
+                                    {% if u.is_active_user %}Deactivate{% else %}Activate{% endif %}
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
